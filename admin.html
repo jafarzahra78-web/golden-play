@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة الإدارة السرية</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; margin: 0; padding: 15px; }
+    .card {
+      background: #1e293b; padding: 20px; border-radius: 15px;
+      margin-bottom: 15px; border: 1px solid #334155;
+    }
+    input {
+      width: 100%; padding: 12px; margin: 8px 0 15px 0; border-radius: 10px;
+      border: 1px solid #475569; background: #0f172a; color: white; font-size: 16px;
+    }
+    .btn {
+      background: #6366f1; color: white; border: none; padding: 12px;
+      width: 100%; border-radius: 10px; font-weight: bold; font-size: 16px;
+      cursor: pointer; margin-bottom: 8px;
+    }
+    .btn-green { background: #10b981; }
+    .btn-red { background: #ef4444; }
+    .back-link {
+      display: block; text-align: center; margin-top: 20px;
+      color: #38bdf8; text-decoration: none; font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شاشة القفل بكلمة مرور -->
+  <div id="loginBox" class="card" style="max-width: 400px; margin: 50px auto; text-align: center;">
+    <h2>🔒 منطقة الإدارة</h2>
+    <p style="color: #94a3b8; font-size: 14px;">أدخل كلمة المرور للوصول إلى لوحة التحكم</p>
+    <input type="password" id="passInput" placeholder="كلمة المرور">
+    <button class="btn" onclick="checkPass()">دخول</button>
+  </div>
+
+  <!-- لوحة التحكم الفعلية (مخفية حتى إدخال كلمة المرور) -->
+  <div id="adminPanel" style="display: none;">
+    <h2>⚙️ لوحة تحكم الإدارة</h2>
+
+    <div class="card">
+      <h3>💰 إدارة رصيد النقاط</h3>
+      <p>الرصيد الحالي: <strong id="currentPoints" style="color: #fbbf24; font-size: 20px;">1000</strong> نقطة</p>
+      <input type="number" id="pointsInput" placeholder="أدخل عدد النقاط (مثلاً 500)">
+      <button class="btn btn-green" onclick="changePoints(1)">➕ إضافة نقاط</button>
+      <button class="btn btn-red" onclick="changePoints(-1)">➖ خصم نقاط</button>
+    </div>
+
+    <div class="card">
+      <h3>📊 ضبط خوارزمية الفوز المتذبذبة</h3>
+      
+      <label>نسبة الفوز الأساسية عند أقل رهان (%):</label>
+      <input type="number" id="baseWinRate" value="60">
+
+      <label>مقدار انخفاض الفوز لكل 100 نقطة رهان (%):</label>
+      <input type="number" id="betPenalty" value="2">
+
+      <label>نسبة التذبذب العشوائي (± %):</label>
+      <input type="number" id="volatility" value="10">
+
+      <button class="btn" onclick="saveSettings()">💾 حفظ إعدادات الخوارزمية</button>
+    </div>
+
+    <a href="index.html" class="back-link">🔙 الانتقال لمعاينة صفحة اللاعبين</a>
+  </div>
+
+  <script>
+    // كلمة المرور السرية (يمكنك تغيير 1234 لأي رقم تريده)
+    const ADMIN_PASS = "1234";
+
+    function checkPass() {
+      const entered = document.getElementById('passInput').value;
+      if (entered === ADMIN_PASS) {
+        document.getElementById('loginBox').style.display = 'none';
+        document.getElementById('adminPanel').style.display = 'block';
+        loadData();
+      } else {
+        alert('كلمة المرور غير صحيحة!');
+      }
+    }
+
+    function loadData() {
+      let points = localStorage.getItem('userPoints') ? parseInt(localStorage.getItem('userPoints')) : 1000;
+      document.getElementById('currentPoints').innerText = points;
+
+      if (localStorage.getItem('gameConfig')) {
+        const saved = JSON.parse(localStorage.getItem('gameConfig'));
+        document.getElementById('baseWinRate').value = saved.baseWinRate;
+        document.getElementById('betPenalty').value = saved.betPenalty;
+        document.getElementById('volatility').value = saved.volatility;
+      }
+    }
+
+    function changePoints(multiplier) {
+      let points = localStorage.getItem('userPoints') ? parseInt(localStorage.getItem('userPoints')) : 1000;
+      const amount = parseInt(document.getElementById('pointsInput').value);
+      if (!amount || amount <= 0) return alert('يرجى إدخال رقم صحيح');
+
+      points = Math.max(0, points + (amount * multiplier));
+      localStorage.setItem('userPoints', points);
+      document.getElementById('currentPoints').innerText = points;
+      document.getElementById('pointsInput').value = '';
+      alert('تم تحديث الرصيد بنجاح!');
+    }
+
+    function saveSettings() {
+      const config = {
+        baseWinRate: parseFloat(document.getElementById('baseWinRate').value) || 60,
+        betPenalty: parseFloat(document.getElementById('betPenalty').value) || 2,
+        volatility: parseFloat(document.getElementById('volatility').value) || 10
+      };
+      localStorage.setItem('gameConfig', JSON.stringify(config));
+      alert('تم حفظ إعدادات الخوارزمية بنجاح!');
+    }
+  </script>
+
+</body>
+</html>
