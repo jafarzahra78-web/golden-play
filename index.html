@@ -1,239 +1,311 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>نادي الألعاب الترفيهية</title>
-  <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #0f172a; color: #f8fafc; margin: 0; padding: 15px; }
-    .header {
-      background: #1e293b; padding: 12px 15px; border-radius: 15px;
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 15px; border: 1px solid #334155;
-    }
-    .balance {
-      background: #0f172a; padding: 8px 15px; border-radius: 10px;
-      color: #fbbf24; font-weight: bold; border: 1px solid #fbbf24;
-    }
-    .screen { display: none; }
-    .screen.active { display: block; }
-    .bonus-btn {
-      background: linear-gradient(45deg, #10b981, #059669); color: white;
-      border: none; padding: 12px; width: 100%; border-radius: 12px;
-      font-size: 16px; font-weight: bold; margin-bottom: 20px; cursor: pointer;
-    }
-    .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .game-card {
-      background: #1e293b; border-radius: 15px; padding: 20px 10px;
-      text-align: center; border: 1px solid #334155;
-    }
-    .game-icon { font-size: 40px; margin-bottom: 8px; }
-    .btn {
-      background: #6366f1; color: white; border: none; padding: 10px 15px;
-      border-radius: 10px; font-weight: bold; width: 100%; cursor: pointer; font-size: 15px;
-    }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .back-btn {
-      background: #334155; color: #f8fafc; border: none; padding: 8px 15px;
-      border-radius: 8px; margin-bottom: 15px; cursor: pointer; font-weight: bold;
-    }
-    .board {
-      background: #1e293b; border: 1px solid #334155; border-radius: 15px;
-      padding: 20px; text-align: center; margin-bottom: 15px;
-    }
-    .bet-controls {
-      display: flex; justify-content: center; align-items: center; gap: 15px; margin: 15px 0;
-    }
-    .bet-btn {
-      background: #334155; color: white; border: none; width: 40px; height: 40px;
-      border-radius: 10px; font-size: 20px; font-weight: bold;
-    }
-    .reels { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
-    .reel {
-      background: #0f172a; border: 2px solid #f59e0b; border-radius: 12px;
-      width: 80px; height: 90px; display: flex; align-items: center;
-      justify-content: center; font-size: 42px;
-    }
-    .mines-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 260px; margin: 15px auto; }
-    .mine-cell {
-      background: #0f172a; border: 2px solid #475569; height: 75px;
-      border-radius: 12px; font-size: 32px; display: flex; align-items: center;
-      justify-content: center; cursor: pointer;
-    }
-    .msg { min-height: 24px; font-weight: bold; margin: 10px 0; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ROYAL PLAY</title>
+<style>
+:root{--bg:#090612;--card:#151026;--gold:#fbbf24;--neon:#a855f7;--win:#10b981;--loss:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(circle at top,#1e1338,#090612);color:#fff;min-height:100vh;padding-bottom:30px}
+.top-bar{background:rgba(21,16,38,.95);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(251,191,36,.3);position:sticky;top:0;z-index:99}
+.logo{font-weight:900;font-size:20px;color:#fbbf24;letter-spacing:1px}
+.wallet{background:#090612;border:1px solid var(--gold);padding:6px 14px;border-radius:20px;display:flex;align-items:center;gap:8px;box-shadow:0 0 15px rgba(251,191,36,.2)}
+.wallet span{color:var(--gold);font-weight:800;font-size:16px}
+.add-pts{background:var(--gold);color:#000;border:none;width:24px;height:24px;border-radius:50%;font-weight:900;cursor:pointer}
+.container{padding:15px;max-width:500px;margin:auto}
+.banner{background:linear-gradient(135deg,#4c1d95,#1e1b4b);border:1px solid var(--neon);border-radius:16px;padding:18px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 10px 25px rgba(168,85,247,.25)}
+.banner h2{font-size:18px;color:var(--gold);margin-bottom:4px}
+.banner p{font-size:12px;color:#cbd5e1}
+.btn-gold{background:linear-gradient(45deg,#fbbf24,#d97706);color:#000;border:none;padding:10px 16px;border-radius:12px;font-weight:800;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g-card{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.1);cursor:pointer;transition:.2s}
+.g-card:active{transform:scale(.96)}
+.g-art{height:110px;display:flex;align-items:center;justify-content:center;font-size:52px}
+.art-crash{background:linear-gradient(135deg,#0f172a,#0284c7)}
+.art-tree{background:linear-gradient(135deg,#2e1065,#b45309)}
+.art-mine{background:linear-gradient(135deg,#064e3b,#047857)}
+.art-zeus{background:linear-gradient(135deg,#1e1b4b,#3b82f6)}
+.g-info{padding:12px;text-align:center;background:#110c1f}
+.g-info h3{font-size:15px;margin-bottom:6px}
+.g-tag{font-size:11px;color:var(--gold);background:rgba(251,191,36,.1);padding:3px 8px;border-radius:8px}
+.view{display:none}.view.active{display:block}
+.nav-back{background:rgba(255,255,255,.1);color:#fff;border:none;padding:8px 14px;border-radius:10px;margin-bottom:12px;font-weight:700;cursor:pointer}
+.game-box{background:var(--card);border:1px solid rgba(251,191,36,.25);border-radius:20px;padding:16px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.bet-bar{display:flex;justify-content:space-between;align-items:center;background:#090612;padding:8px;border-radius:14px;margin:14px 0;border:1px solid #2d244d}
+.bet-bar button{background:#2d244d;color:#fff;border:none;width:42px;height:42px;border-radius:10px;font-size:20px;font-weight:900;cursor:pointer}
+.bet-bar div{font-size:18px;font-weight:900;color:var(--gold)}
+.play-main{width:100%;padding:15px;border-radius:14px;border:none;font-size:18px;font-weight:900;cursor:pointer}
+.play-main:disabled{opacity:.5}
+canvas{width:100%;height:200px;background:#07050e;border-radius:14px;border:1px solid #2d244d;margin:10px 0}
+.slot-5x3{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:#07050e;padding:10px;border-radius:14px;border:2px solid var(--gold);margin:12px 0}
+.s-cell{background:#151026;height:52px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:26px;border:1px solid rgba(255,255,255,.05);transition:.2s}
+.s-cell.win{border-color:var(--gold);background:rgba(251,191,36,.25);transform:scale(1.08);box-shadow:0 0 12px var(--gold)}
+.m-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
+.m-tile{aspect-ratio:1;background:linear-gradient(145deg,#231a42,#151026);border:1px solid #3b2d6b;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer}
+.m-tile.gem{background:rgba(16,185,129,.2);border-color:var(--win)}
+.m-tile.bomb{background:rgba(239,68,68,.3);border-color:var(--loss)}
+.status{min-height:24px;font-weight:800;font-size:15px;margin-top:8px}
+@keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(-5px,5px)}75%{transform:translate(5px,-5px)}}
+.shake{animation:shake .3s}
+</style>
 </head>
 <body>
-
-  <div class="header">
-    <div>
-      <div style="font-size: 18px; font-weight: bold;">نادي الألعاب</div>
-      <div style="font-size: 12px; color: #94a3b8;">نقاط ترفيهية مجانية</div>
-    </div>
-    <div class="balance">🪙 <span id="points">1000</span></div>
+<div class="top-bar">
+  <div class="logo">👑 ROYAL PLAY</div>
+  <div class="wallet">
+    <span>🪙 <b id="bal">1000</b></span>
+    <button class="add-pts" onclick="freePts()">+</button>
   </div>
-
-  <div id="home" class="screen active">
-    <button class="bonus-btn" onclick="claimBonus()">🎁 احصل على 500 نقطة مجانية</button>
-    <h3 style="margin-bottom: 12px;">اختر لعبتك</h3>
-    <div class="games-grid">
-      <div class="game-card">
-        <div class="game-icon">✈️</div>
-        <div style="margin-bottom: 10px; font-weight: bold;">طيارة المضاعفات</div>
-        <button class="btn" onclick="showScreen('crash')">العب الآن</button>
+</div>
+<div class="container">
+  <div id="v-home" class="view active">
+    <div class="banner">
+      <div><h2>مكافأة الترحيب</h2><p>احصل على نقاط مجانية للعب</p></div>
+      <button class="btn-gold" onclick="freePts()">+500 🪙</button>
+    </div>
+    <div class="grid">
+      <div class="g-card" onclick="openV('v-crash')">
+        <div class="g-art art-crash">🚀</div>
+        <div class="g-info"><h3>طيارة المضاعفات</h3><span class="g-tag">حتى 50x</span></div>
       </div>
-      <div class="game-card">
-        <div class="game-icon">🌳</div>
-        <div style="margin-bottom: 10px; font-weight: bold;">الشجرة الذهبية</div>
-        <button class="btn" onclick="showScreen('tree')">العب الآن</button>
+      <div class="g-card" onclick="openV('v-tree')">
+        <div class="g-art art-tree">🌳</div>
+        <div class="g-info"><h3>الشجرة الذهبية</h3><span class="g-tag">5×3 خطوط</span></div>
       </div>
-      <div class="game-card">
-        <div class="game-icon">💣</div>
-        <div style="margin-bottom: 10px; font-weight: bold;">لعبة المدفع</div>
-        <button class="btn" onclick="showScreen('cannon')">العب الآن</button>
+      <div class="g-card" onclick="openV('v-mine')">
+        <div class="g-art art-mine">💣</div>
+        <div class="g-info"><h3>مدفع الجواهر</h3><span class="g-tag">تحدي 5×5</span></div>
       </div>
-      <div class="game-card">
-        <div class="game-icon">⚡</div>
-        <div style="margin-bottom: 10px; font-weight: bold;">أسطورة زيوس</div>
-        <button class="btn" onclick="showScreen('zeus')">العب الآن</button>
+      <div class="g-card" onclick="openV('v-zeus')">
+        <div class="g-art art-zeus">⚡</div>
+        <div class="g-info"><h3>صاعقة زيوس</h3><span class="g-tag">مضاعف البرق</span></div>
       </div>
     </div>
   </div>
-
-  <div id="crash" class="screen">
-    <button class="back-btn" onclick="showScreen('home')">🔙 العودة للرئيسية</button>
-    <div class="board">
-      <h2>✈️ طيارة المضاعفات</h2>
-      <div style="font-size: 48px; font-weight: bold; color: #38bdf8; margin: 20px 0;" id="crashMult">1.00x</div>
-      <div class="msg" id="crashMsg">حدد رهانك واضغط إقلاع</div>
-      <div class="bet-controls">
-        <button class="bet-btn" onclick="changeBet(-50)">-</button>
-        <span style="font-size: 20px; font-weight: bold; color: #fbbf24;"><span class="betVal">100</span> 🪙</span>
-        <button class="bet-btn" onclick="changeBet(50)">+</button>
+  <div id="v-crash" class="view">
+    <button class="nav-back" onclick="openV('v-home')">🔙 القائمة الرئيسية</button>
+    <div class="game-box">
+      <h3>🚀 طيارة المضاعفات</h3>
+      <canvas id="cCanvas" width="400" height="200"></canvas>
+      <div class="status" id="cStat">اضغط إقلاع لبدء الطيران</div>
+      <div class="bet-bar">
+        <button onclick="setBet(-50)">-</button>
+        <div>الرهان: <span class="bTxt">100</span> 🪙</div>
+        <button onclick="setBet(50)">+</button>
       </div>
-      <button class="btn" id="crashBtn" onclick="toggleCrash()" style="background: #10b981;">🚀 إقلاع</button>
+      <button class="play-main" id="cBtn" style="background:var(--win);color:#000" onclick="runCrash()">إقلاع 🚀</button>
     </div>
   </div>
-
-  <div id="tree" class="screen">
-    <button class="back-btn" onclick="showScreen('home')">🔙 العودة للرئيسية</button>
-    <div class="board">
-      <h2 style="color: #fbbf24;">🌳 الشجرة الذهبية</h2>
-      <div class="reels">
-        <div class="reel" id="t1">🌳</div>
-        <div class="reel" id="t2">🌳</div>
-        <div class="reel" id="t3">🌳</div>
+  <div id="v-tree" class="view">
+    <button class="nav-back" onclick="openV('v-home')">🔙 القائمة الرئيسية</button>
+    <div class="game-box">
+      <h3 style="color:var(--gold)">🌳 الشجرة الذهبية (5×3)</h3>
+      <div class="slot-5x3" id="tGrid"></div>
+      <div class="status" id="tStat">طابق 3 رموز متجاورة في أي صف!</div>
+      <div class="bet-bar">
+        <button onclick="setBet(-50)">-</button>
+        <div>الرهان: <span class="bTxt">100</span> 🪙</div>
+        <button onclick="setBet(50)">+</button>
       </div>
-      <div class="msg" id="treeMsg">طابق 3 رموز للفوز!</div>
-      <div class="bet-controls">
-        <button class="bet-btn" onclick="changeBet(-50)">-</button>
-        <span style="font-size: 20px; font-weight: bold; color: #fbbf24;"><span class="betVal">100</span> 🪙</span>
-        <button class="bet-btn" onclick="changeBet(50)">+</button>
-      </div>
-      <button class="btn" id="treeBtn" onclick="playSlot('tree')" style="background: #f59e0b; color: #000;">✨ تدوير</button>
+      <button class="play-main" id="tBtn" style="background:var(--gold);color:#000" onclick="spinTree()">تدوير 🎰</button>
     </div>
   </div>
-
-  <div id="cannon" class="screen">
-    <button class="back-btn" onclick="showScreen('home')">🔙 العودة للرئيسية</button>
-    <div class="board">
-      <h2>💣 لعبة المدفع</h2>
-      <p style="font-size: 13px; color: #94a3b8;">أطلق المدفع على أحد الصناديق وتجنب القنبلة!</p>
-      <div class="mines-grid" id="cannonGrid"></div>
-      <div class="msg" id="cannonMsg">اختر هدفاً لإطلاق القذيفة</div>
-      <div class="bet-controls">
-        <button class="bet-btn" onclick="changeBet(-50)">-</button>
-        <span style="font-size: 20px; font-weight: bold; color: #fbbf24;"><span class="betVal">100</span> 🪙</span>
-        <button class="bet-btn" onclick="changeBet(50)">+</button>
+  <div id="v-mine" class="view">
+    <button class="nav-back" onclick="openV('v-home')">🔙 القائمة الرئيسية</button>
+    <div class="game-box">
+      <h3>💣 مدفع الجواهر (5×5)</h3>
+      <div class="m-grid" id="mGrid"></div>
+      <div class="status" id="mStat">اكشف الجواهر واسحب أرباحك قبل القنبلة</div>
+      <div class="bet-bar">
+        <button onclick="setBet(-50)">-</button>
+        <div>الرهان: <span class="bTxt">100</span> 🪙</div>
+        <button onclick="setBet(50)">+</button>
       </div>
-      <button class="btn" onclick="resetCannon()">🔄 جولة جديدة</button>
+      <button class="play-main" id="mBtn" style="background:var(--neon);color:#fff" onclick="startMine()">ابدأ الجولة 💣</button>
     </div>
   </div>
-
-  <div id="zeus" class="screen">
-    <button class="back-btn" onclick="showScreen('home')">🔙 العودة للرئيسية</button>
-    <div class="board">
-      <h2 style="color: #38bdf8;">⚡ أسطورة زيوس</h2>
-      <div class="reels">
-        <div class="reel" id="z1" style="border-color: #38bdf8;">⚡</div>
-        <div class="reel" id="z2" style="border-color: #38bdf8;">⚡</div>
-        <div class="reel" id="z3" style="border-color: #38bdf8;">⚡</div>
+  <div id="v-zeus" class="view">
+    <button class="nav-back" onclick="openV('v-home')">🔙 القائمة الرئيسية</button>
+    <div class="game-box" id="zBox">
+      <h3 style="color:#38bdf8">⚡ صاعقة زيوس</h3>
+      <div class="slot-5x3" id="zGrid"></div>
+      <div class="status" id="zStat">اجمع صواعق زيوس لمضاعفة النقاط!</div>
+      <div class="bet-bar">
+        <button onclick="setBet(-50)">-</button>
+        <div>الرهان: <span class="bTxt">100</span> 🪙</div>
+        <button onclick="setBet(50)">+</button>
       </div>
-      <div class="msg" id="zeusMsg">اجمع صواعق زيوس لمضاعفة النقاط!</div>
-      <div class="bet-controls">
-        <button class="bet-btn" onclick="changeBet(-50)">-</button>
-        <span style="font-size: 20px; font-weight: bold; color: #fbbf24;"><span class="betVal">100</span> 🪙</span>
-        <button class="bet-btn" onclick="changeBet(50)">+</button>
-      </div>
-      <button class="btn" id="zeusBtn" onclick="playSlot('zeus')" style="background: #0284c7;">⚡ أطلق الصاعقة</button>
+      <button class="play-main" id="zBtn" style="background:#0284c7;color:#fff" onclick="spinZeus()">أطلق البرق ⚡</button>
     </div>
   </div>
-
-  <script>
-    let points = localStorage.getItem('userPoints') ? parseInt(localStorage.getItem('userPoints')) : 1000;
-    let bet = 100;
-
-    function getConfig() {
-      return localStorage.getItem('gameConfig')
-        ? JSON.parse(localStorage.getItem('gameConfig'))
-        : { baseWinRate: 60, betPenalty: 2, volatility: 10 };
-    }
-
-    function updateUI() {
-      document.getElementById('points').innerText = points;
-      document.querySelectorAll('.betVal').forEach(el => el.innerText = bet);
-      localStorage.setItem('userPoints', points);
-    }
-    updateUI();
-
-    function claimBonus() {
-      points += 500;
-      updateUI();
-      alert('تمت إضافة 500 نقطة مجانية!');
-    }
-
-    function changeBet(amount) {
-      if (bet + amount >= 50 && bet + amount <= Math.max(50, points)) {
-        bet += amount;
-        updateUI();
+</div>
+<script>
+var pts = parseInt(localStorage.getItem('userPoints')) || 1000;
+var bet = 100;
+function upd(){
+  document.getElementById('bal').innerText = pts;
+  var els = document.querySelectorAll('.bTxt');
+  for(var i=0;i<els.length;i++) els[i].innerText = bet;
+  localStorage.setItem('userPoints', pts);
+}
+upd();
+function freePts(){ pts += 500; upd(); }
+function setBet(v){ if(bet+v>=50 && bet+v<=Math.max(50,pts)){ bet+=v; upd(); } }
+function openV(id){
+  var vs = document.querySelectorAll('.view');
+  for(var i=0;i<vs.length;i++) vs[i].classList.remove('active');
+  document.getElementById(id).classList.add('active');
+}
+function algoWin(){
+  var cfg = JSON.parse(localStorage.getItem('gameConfig')) || {baseWinRate:60,betPenalty:2,volatility:10};
+  var ch = cfg.baseWinRate - ((bet/100)*cfg.betPenalty) + ((Math.random()*2-1)*cfg.volatility);
+  return (Math.random()*100) <= Math.max(10, Math.min(88, ch));
+}
+var cRun=false, cInt, cMult=1, cTarget=1;
+var cvs=document.getElementById('cCanvas'), ctx=cvs.getContext('2d');
+function drawC(m, boom){
+  ctx.clearRect(0,0,400,200);
+  ctx.strokeStyle='#1e1b4b'; ctx.lineWidth=1;
+  for(var i=0;i<400;i+=40){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,200);ctx.stroke();}
+  var prog = Math.min(1, (m-1)/4);
+  var x = 30 + prog*320, y = 170 - Math.pow(prog,1.3)*130;
+  ctx.beginPath(); ctx.moveTo(30,170); ctx.quadraticCurveTo(x/2,170,x,y);
+  ctx.strokeStyle = boom ? '#ef4444' : '#38bdf8'; ctx.lineWidth=4; ctx.stroke();
+  ctx.font='28px Arial'; ctx.fillText(boom?'💥':'🚀', x-14, y+10);
+  ctx.fillStyle = boom ? '#ef4444' : '#fbbf24'; ctx.font='900 36px system-ui';
+  ctx.fillText(m.toFixed(2)+'x', 140, 60);
+}
+drawC(1,false);
+function runCrash(){
+  var btn=document.getElementById('cBtn'), st=document.getElementById('cStat');
+  if(!cRun){
+    if(pts<bet) return alert('الرصيد غير كافٍ');
+    pts-=bet; upd(); cRun=true; cMult=1;
+    cTarget = algoWin() ? (1.4 + Math.random()*4.5) : (1.02 + Math.random()*0.35);
+    btn.innerText='سحب الأرباح 💰'; btn.style.background='var(--gold)';
+    st.innerText='الطيارة ترتفع...'; st.style.color='#38bdf8';
+    cInt=setInterval(function(){
+      cMult += 0.04 + (cMult*0.01);
+      if(cMult>=cTarget){
+        clearInterval(cInt); cRun=false; drawC(cTarget,true);
+        st.innerText='انفجرت الطيارة عند '+cTarget.toFixed(2)+'x'; st.style.color='var(--loss)';
+        btn.innerText='إقلاع 🚀'; btn.style.background='var(--win)';
+      } else drawC(cMult,false);
+    },70);
+  } else {
+    clearInterval(cInt); cRun=false;
+    var win=Math.floor(bet*cMult); pts+=win; upd();
+    st.innerText='ربحت '+win+' نقطة ('+cMult.toFixed(2)+'x)'; st.style.color='var(--win)';
+    btn.innerText='إقلاع 🚀'; btn.style.background='var(--win)';
+  }
+}
+var tSyms=['🌳','👑','🐉','🪙','🏮'];
+var tGrid=document.getElementById('tGrid');
+for(var i=0;i<15;i++){
+  var d=document.createElement('div'); d.className='s-cell'; d.id='tc'+i; d.innerText=tSyms[i%5];
+  tGrid.appendChild(d);
+}
+function spinTree(){
+  if(pts<bet) return alert('الرصيد غير كافٍ');
+  pts-=bet; upd();
+  var btn=document.getElementById('tBtn'), st=document.getElementById('tStat');
+  btn.disabled=true; st.innerText='جاري التدوير...'; st.style.color='#fff';
+  var cells=document.querySelectorAll('#tGrid .s-cell');
+  for(var c=0;c<cells.length;c++) cells[c].classList.remove('win');
+  var k=0, anim=setInterval(function(){
+    for(var i=0;i<15;i++) document.getElementById('tc'+i).innerText=tSyms[Math.floor(Math.random()*5)];
+    if(++k>12){
+      clearInterval(anim); btn.disabled=false;
+      if(algoWin()){
+        var row=Math.floor(Math.random()*3)*5, sym=tSyms[Math.floor(Math.random()*5)];
+        for(var j=0;j<3;j++){
+          var el=document.getElementById('tc'+(row+j)); el.innerText=sym; el.classList.add('win');
+        }
+        var win=Math.floor(bet*2.5); pts+=win; upd();
+        st.innerText='🎉 فوز! ربحت '+win+' نقطة'; st.style.color='var(--win)';
+      } else {
+        for(var r=0;r<3;r++){
+          document.getElementById('tc'+(r*5)).innerText='🏮';
+          document.getElementById('tc'+(r*5+1)).innerText='🪙';
+          document.getElementById('tc'+(r*5+2)).innerText='🐉';
+        }
+        st.innerText='حظ أوفر في الدورة القادمة'; st.style.color='var(--loss)';
       }
     }
-
-    function showScreen(id) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      if (id === 'cannon') resetCannon();
+  },70);
+}
+var mActive=false, mMult=1, mGrid=document.getElementById('mGrid');
+for(var i=0;i<25;i++){
+  var t=document.createElement('div'); t.className='m-tile'; t.innerText='❓';
+  mGrid.appendChild(t);
+}
+function startMine(){
+  var btn=document.getElementById('mBtn'), st=document.getElementById('mStat');
+  if(!mActive){
+    if(pts<bet) return alert('الرصيد غير كافٍ');
+    pts-=bet; upd(); mActive=true; mMult=1;
+    btn.innerText='سحب ('+bet+' 🪙)'; btn.style.background='var(--win)'; btn.style.color='#000';
+    st.innerText='اختر مربعاً لكشف الجوهرة'; st.style.color='#fff';
+    mGrid.innerHTML='';
+    for(var i=0;i<25;i++){
+      var d=document.createElement('div'); d.className='m-tile'; d.innerText='❓';
+      d.onclick=function(){clickMine(this);}; mGrid.appendChild(d);
     }
-
-    function checkAlgorithmWin() {
-      const cfg = getConfig();
-      const fluct = (Math.random() * 2 - 1) * cfg.volatility;
-      let chance = cfg.baseWinRate - ((bet / 100) * cfg.betPenalty) + fluct;
-      chance = Math.max(10, Math.min(90, chance));
-      return (Math.random() * 100) <= chance;
+  } else {
+    mActive=false; var win=Math.floor(bet*mMult); pts+=win; upd();
+    st.innerText='💰 سحبت '+win+' نقطة بنجاح!'; st.style.color='var(--win)';
+    btn.innerText='ابدأ الجولة 💣'; btn.style.background='var(--neon)'; btn.style.color='#fff';
+  }
+}
+function clickMine(el){
+  if(!mActive || el.dataset.open) return;
+  el.dataset.open=1;
+  var btn=document.getElementById('mBtn'), st=document.getElementById('mStat');
+  if(algoWin()){
+    el.innerText='💎'; el.classList.add('gem');
+    mMult += 0.35;
+    btn.innerText='سحب ('+Math.floor(bet*mMult)+' 🪙)';
+    st.innerText='جوهرة! المضاعف الحالي '+mMult.toFixed(2)+'x'; st.style.color='var(--win)';
+  } else {
+    el.innerText='💥'; el.classList.add('bomb'); mActive=false;
+    st.innerText='💣 انفجرت القنبلة! خسرت الرهان'; st.style.color='var(--loss)';
+    btn.innerText='ابدأ الجولة 💣'; btn.style.background='var(--neon)'; btn.style.color='#fff';
+  }
+}
+var zSyms=['⚡','👑','🦅','🏛️','💍'];
+var zGrid=document.getElementById('zGrid');
+for(var i=0;i<15;i++){
+  var z=document.createElement('div'); z.className='s-cell'; z.id='zc'+i; z.innerText=zSyms[i%5];
+  zGrid.appendChild(z);
+}
+function spinZeus(){
+  if(pts<bet) return alert('الرصيد غير كافٍ');
+  pts-=bet; upd();
+  var btn=document.getElementById('zBtn'), st=document.getElementById('zStat'), box=document.getElementById('zBox');
+  btn.disabled=true; st.innerText='زيوس يجمع الطاقة...';
+  var cells=document.querySelectorAll('#zGrid .s-cell');
+  for(var c=0;c<cells.length;c++) cells[c].classList.remove('win');
+  var k=0, anim=setInterval(function(){
+    for(var i=0;i<15;i++) document.getElementById('zc'+i).innerText=zSyms[Math.floor(Math.random()*5)];
+    if(++k>12){
+      clearInterval(anim); btn.disabled=false;
+      if(algoWin()){
+        box.classList.add('shake'); setTimeout(function(){box.classList.remove('shake');},300);
+        var idxs=[1, 6, 8, 13];
+        for(var j=0;j<idxs.length;j++){
+          var e=document.getElementById('zc'+idxs[j]); e.innerText='⚡'; e.classList.add('win');
+        }
+        var mults=[2, 3, 5];
+        var mult = mults[Math.floor(Math.random()*3)];
+        var win = bet * mult; pts += win; upd();
+        st.innerText='⚡ صاعقة زيوس ('+mult+'x)! ربحت '+win+' نقطة'; st.style.color='#38bdf8';
+      } else {
+        st.innerText='لم تكتمل الصواعق، حاول مجدداً'; st.style.color='var(--loss)';
+      }
     }
-
-    let crashInterval = null;
-    let currentMult = 1.00;
-    let crashPoint = 1.00;
-    let isFlying = false;
-
-    function toggleCrash() {
-      const btn = document.getElementById('crashBtn');
-      const msg = document.getElementById('crashMsg');
-      const display = document.getElementById('crashMult');
-
-      if (!isFlying) {
-        if (points < bet) return alert('رصيدك غير كافٍ!');
-        points -= bet;
-        updateUI();
-        isFlying = true;
-        currentMult = 1.00;
-
-        const willFlyHigh = checkAlgorithmWin();
-        crashPoint = willFlyHigh ? (1.5 + Math.random() * 4) : (1.01 + Math.random() * 0.4);
-
-        btn.innerText = '💰 سحب النقاط الآن';
-        btn.style.background = '#f59e0b';
-        msg.innerText = 'الطيارة تحلق... اسحب قبل الانفجار!';
+  },70);
+}
+</script>
+</body>
+</html>
